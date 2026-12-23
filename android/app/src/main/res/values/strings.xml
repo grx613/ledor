@@ -346,6 +346,12 @@
     <string name="about_privacy">Privacy policy</string>
     <string name="feedback_title">Send feedback</string>
     <string name="feedback_sub">A bug, an idea or a question — I read every message</string>
+    <string name="share_app">Share the app</string>
+    <string name="share_app_sub">Send a link to LeDor to family and friends</string>
+    <string name="share_app_text">📅 LeDor is a family calendar: birthdays, yahrzeits and family events by the Hebrew and Gregorian calendars, reminders on time and one shared list for the whole family. Free, no ads: %1$s</string>
+    <string name="rate_app">Rate the app</string>
+    <string name="rate_app_sub">On Google Play</string>
+    <string name="rate_text">We will be grateful for an honest rating or review on Google Play. It helps us a lot, and we keep reading your feedback and taking your wishes into account. Thank you!</string>
     <string name="feedback_intro">Tell us what is wrong or what is missing. Your feedback goes straight to the developer.</string>
     <string name="feedback_message">Your feedback</string>
     <string name="feedback_contact">How to reach you (optional)</string>

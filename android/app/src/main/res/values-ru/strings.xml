@@ -350,6 +350,12 @@
     <string name="about_privacy">Политика конфиденциальности</string>
     <string name="feedback_title">Отправить отзыв</string>
     <string name="feedback_sub">Ошибка, идея или вопрос — прочитаю каждое</string>
+    <string name="share_app">Поделиться приложением</string>
+    <string name="share_app_sub">Отправить ссылку на LeDor родным и друзьям</string>
+    <string name="share_app_text">📅 LeDor — семейный календарь: дни рождения, йорцайты и семейные события по еврейскому и обычному календарю, напоминания вовремя и общий список для всей семьи. Бесплатно и без рекламы: %1$s</string>
+    <string name="rate_app">Оценить приложение</string>
+    <string name="rate_app_sub">В Google Play</string>
+    <string name="rate_text">Будем благодарны за честную оценку или отзыв в Google Play. Это нам очень поможет, а мы и дальше будем читать ваши отзывы и учитывать пожелания. Спасибо!</string>
     <string name="feedback_intro">Напишите, что не так или чего не хватает. Отзыв уходит разработчику напрямую.</string>
     <string name="feedback_message">Ваш отзыв</string>
     <string name="feedback_contact">Как с вами связаться (необязательно)</string>

@@ -345,6 +345,12 @@
     <string name="about_privacy">Politique de confidentialité</string>
     <string name="feedback_title">Envoyer un avis</string>
     <string name="feedback_sub">Un bug, une idée ou une question — je lis chaque message</string>
+    <string name="share_app">Partager l’application</string>
+    <string name="share_app_sub">Envoyer un lien vers LeDor à la famille et aux amis</string>
+    <string name="share_app_text">📅 LeDor est un calendrier familial : anniversaires, yahrzeits et événements familiaux selon les calendriers hébraïque et grégorien, des rappels à l’heure et une liste partagée pour toute la famille. Gratuit, sans publicité : %1$s</string>
+    <string name="rate_app">Noter l’application</string>
+    <string name="rate_app_sub">Sur Google Play</string>
+    <string name="rate_text">Nous vous serons reconnaissants pour une note ou un avis sincère sur Google Play. Cela nous aide beaucoup, et nous continuons à lire vos avis et à tenir compte de vos souhaits. Merci !</string>
     <string name="feedback_intro">Dites-nous ce qui ne va pas ou ce qui manque. Votre avis va directement au développeur.</string>
     <string name="feedback_message">Votre avis</string>
     <string name="feedback_contact">Comment vous joindre (facultatif)</string>

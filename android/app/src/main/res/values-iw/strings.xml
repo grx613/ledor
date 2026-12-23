@@ -345,6 +345,12 @@
     <string name="about_privacy">מדיניות פרטיות</string>
     <string name="feedback_title">שליחת משוב</string>
     <string name="feedback_sub">תקלה, רעיון או שאלה — אני קורא כל הודעה</string>
+    <string name="share_app">שיתוף האפליקציה</string>
+    <string name="share_app_sub">שלחו קישור ל־LeDor למשפחה ולחברים</string>
+    <string name="share_app_text">📅 LeDor — לוח שנה משפחתי: ימי הולדת, יארצייטים ואירועים משפחתיים לפי הלוח העברי והלועזי, תזכורות בזמן ורשימה משותפת לכל המשפחה. חינם וללא פרסומות: %1$s</string>
+    <string name="rate_app">דירוג האפליקציה</string>
+    <string name="rate_app_sub">ב־Google Play</string>
+    <string name="rate_text">נשמח לדירוג או לביקורת כנים ב־Google Play. זה עוזר לנו מאוד, ואנחנו ממשיכים לקרוא את המשובים שלכם ולהתחשב בבקשות שלכם. תודה!</string>
     <string name="feedback_intro">כתבו מה לא עובד או מה חסר. המשוב מגיע ישירות למפתח.</string>
     <string name="feedback_message">המשוב שלכם</string>
     <string name="feedback_contact">איך ליצור איתכם קשר (לא חובה)</string>

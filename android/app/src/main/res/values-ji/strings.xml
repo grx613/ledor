@@ -340,6 +340,12 @@
     <string name="about_privacy">פּריוואַטקייט־פּאָליטיק</string>
     <string name="feedback_title">שיקן אַ באַמערקונג</string>
     <string name="feedback_sub">אַ טעות, אַן אײַנפֿאַל אָדער אַ שאלה — איך לייען יעדע</string>
+    <string name="share_app">טיילן די אַפּ</string>
+    <string name="share_app_sub">שיקט אַ לינק צו LeDor משפּחה און פֿרײַנד</string>
+    <string name="share_app_text">📅 LeDor איז אַ משפּחה־לוח: געבורטסטעג, יאָרצײַטן און משפּחה־געשעענישן לויטן ייִדישן און גרעגאָריאַנישן לוח, דערמאָנונגען אין דער צײַט און איין געמיינזאַמע רשימה פֿאַר דער גאַנצער משפּחה. אומזיסט, אָן רעקלאַמע: %1$s</string>
+    <string name="rate_app">אָפּשאַצן די אַפּ</string>
+    <string name="rate_app_sub">אין Google Play</string>
+    <string name="rate_text">מיר וועלן זײַן דאַנקבאַר פֿאַר אַן ערלעכער אָפּשאַצונג אָדער רעצענזיע אין Google Play. דאָס העלפֿט אונדז זייער, און מיר לייענען ווײַטער אײַערע באַמערקונגען און נעמען אין באַטראַכט אײַערע ווינטשן. אַ דאַנק!</string>
     <string name="feedback_intro">שרײַבט וואָס אַרבעט נישט אָדער וואָס פֿעלט. די באַמערקונג גייט גלײַך צום אַנטוויקלער.</string>
     <string name="feedback_message">אײַער באַמערקונג</string>
     <string name="feedback_contact">ווי אַזוי זיך פֿאַרבינדן מיט אײַך (נישט מוז)</string>

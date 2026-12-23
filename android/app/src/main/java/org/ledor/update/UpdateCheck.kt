@@ -78,17 +78,12 @@ class UpdateChecker(private val context: Context, private val siteUrl: String, c
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) pm.getInstallSourceInfo(context.packageName).installingPackageName
                 else @Suppress("DEPRECATION") pm.getInstallerPackageName(context.packageName)
             }.getOrNull()
-            return if (installer == PLAY_STORE) InstallSource.GOOGLE_PLAY else InstallSource.SITE
+            return if (installer == StoreLinks.PLAY_STORE) InstallSource.GOOGLE_PLAY else InstallSource.SITE
         }
 
     /** Что открыть по кнопке «Обновить»: пробовать по порядку, пока одно не откроется. */
     fun updateIntents(version: String, source: InstallSource = installSource): List<Intent> = when (source) {
-        InstallSource.GOOGLE_PLAY -> listOf(
-            Intent(Intent.ACTION_VIEW, "market://details?id=${context.packageName}".toUri()).setPackage(PLAY_STORE),
-            Intent(Intent.ACTION_VIEW, "https://play.google.com/store/apps/details?id=${context.packageName}".toUri()),
-        )
-        InstallSource.SITE -> listOf(Intent(Intent.ACTION_VIEW, "$siteUrl/ledor-$version.apk".toUri()))
-    }.onEach { it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
-
-    private companion object { const val PLAY_STORE = "com.android.vending" }
+        InstallSource.GOOGLE_PLAY -> StoreLinks.playIntents(context.packageName)
+        InstallSource.SITE -> listOf(Intent(Intent.ACTION_VIEW, "$siteUrl/ledor-$version.apk".toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
 }

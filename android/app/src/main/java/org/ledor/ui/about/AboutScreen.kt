@@ -30,6 +30,7 @@ import org.ledor.R
 import org.ledor.ui.components.LogoBlock
 import org.ledor.ui.components.SectionCard
 import org.ledor.ui.components.Wordmark
+import org.ledor.ui.more.rateApp
 import org.ledor.ui.navigation.FeedbackRoute
 import org.ledor.update.InstallSource
 import org.ledor.update.UpdateChecker
@@ -83,6 +84,11 @@ fun AboutScreen(nav: androidx.navigation.NavController) {
             SectionCard {
                 Text(stringResource(R.string.about_author), style = MaterialTheme.typography.titleSmall)
                 TextButton(onClick = { open(AUTHOR_CHANNEL_URL) }, contentPadding = PaddingValues(0.dp)) { Text(stringResource(R.string.about_author_channel)) }
+            }
+            // B-37: просьба об оценке — только здесь и в «Ещё», без всплывающих окон.
+            SectionCard {
+                Text(stringResource(R.string.rate_text))
+                TextButton(onClick = { rateApp(ctx) }, contentPadding = PaddingValues(0.dp), modifier = Modifier.testTag("about_rate")) { Text(stringResource(R.string.rate_app)) }
             }
             SectionCard {
                 val lang = stringResource(R.string.locale_tag)

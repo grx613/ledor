@@ -70,10 +70,13 @@ abstract class ScreensSmokeTest(private val lang: String) {
         val app = ApplicationProvider.getApplicationContext<KalendarApp>()
         val c = app.container
         val n = names
+        // День рождения через три дня от даты запуска — чтобы строка была на первом экране списка (LazyColumn).
+        // С постоянной датой (19 Кислева) тест переставал находить строку, когда до неё оставалось почти полгода.
+        val soon = org.ledor.domain.calendar.HebrewCalendarMath.fromGregorian(java.time.LocalDate.now().plusDays(3))
+        val born = (soon.year - 37 downTo soon.year - 41).first { org.ledor.domain.calendar.HebrewCalendarMath.isValid(it, soon.month, soon.day) }
         val ev = listOf(
-            // День рождения в ближайшие дни — чтобы строка была на первом экране списка (LazyColumn).
             Event("1", "local", n[0], EventType.BIRTHDAY, null, true, CalendarKind.HEBREW,
-                EventDate.fromHebrew(HebrewParts(5750, HebrewMonth.KISLEV, 19)), null),
+                EventDate.fromHebrew(HebrewParts(born, soon.month, soon.day)), null),
             Event("2", "fam", n[1], EventType.YAHRZEIT, null, true, CalendarKind.HEBREW,
                 EventDate.fromHebrew(HebrewParts(5770, HebrewMonth.KISLEV, 20)), null),
             Event("3", "fam", n[2], EventType.BIRTHDAY, null, true, CalendarKind.GREGORIAN,
@@ -186,6 +189,10 @@ abstract class ScreensSmokeTest(private val lang: String) {
         }
         rule.onNodeWithText(s(R.string.tab_more)).performClick()
         rule.waitForIdle()
+        // B-42: «Поделиться приложением» и «Оценить приложение» (куда ведут — ShareRateTest).
+        rule.onNodeWithText(s(R.string.share_app)).assertExists()
+        rule.onNodeWithText(s(R.string.rate_app)).assertExists()
+        shot("08c_more")
         rule.onNodeWithText(s(R.string.settings)).performClick()
         rule.waitForIdle()
         shot("09_settings")
@@ -228,10 +235,9 @@ abstract class ScreensSmokeTest(private val lang: String) {
         rule.waitForIdle()
         rule.onNodeWithText(s(R.string.holidays_title)).performScrollTo().performClick()
         rule.waitForIdle()
-        // Список праздников строится в фоне — ждать, а не проверять сразу.
-        waitFor { rule.onAllNodesWithText(s(R.string.holiday_chanukah)).fetchSemanticsNodes().isNotEmpty() }
-        rule.onNodeWithText(s(R.string.holiday_chanukah)).assertExists()
-        rule.onNodeWithText(s(R.string.shabbat)).assertExists()
+        // Список праздников строится в фоне — ждать, а не проверять сразу. Ждём Шабат: он не дальше недели от любой даты
+        // запуска, а Ханука после Кислева уходит на год вперёд, за пределы экрана (LazyColumn её не строит).
+        waitFor { rule.onAllNodesWithText(s(R.string.shabbat)).fetchSemanticsNodes().isNotEmpty() }
         shot("15_holidays")
         rule.activity.onBackPressedDispatcher.onBackPressed()
         rule.waitForIdle()
