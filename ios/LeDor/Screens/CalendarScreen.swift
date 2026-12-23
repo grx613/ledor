@@ -204,7 +204,8 @@ private struct MonthHeader: View {
             }
             .buttonStyle(.plain)
             .foregroundStyle(Palette.primary)
-            Picker("", selection: Binding(get: { mode }, set: onMode)) {
+            // Замыкание, а не `set: onMode`: Swift 6.3 (Xcode 26) падает на преобразовании функции в `@isolated(any)`.
+            Picker("", selection: Binding(get: { mode }, set: { onMode($0) })) {
                 Text(L.t("grid_gregorian")).tag(GridMode.gregorian)
                 Text(L.t("grid_hebrew")).tag(GridMode.hebrew)
             }
