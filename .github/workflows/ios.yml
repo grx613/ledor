@@ -1,0 +1,89 @@
+# iOS на Mac-машине GitHub (D-66, docs/store/app-store.md §5).
+# При изменениях в ios/ — тесты Domain и сборка для симулятора без подписи.
+# Вручную с upload = true — архив, подпись ключом App Store Connect API и загрузка в TestFlight.
+# Секреты: LEDOR_API_KEY (публичный ключ сервера), ASC_KEY_P8, ASC_KEY_ID, ASC_ISSUER_ID, APPLE_TEAM_ID.
+name: iOS
+
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Загрузить в TestFlight
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}-${{ inputs.upload == true }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -E '/Xcode_[0-9.]+\.app$' | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Тесты Domain
+        working-directory: ios/Domain
+        run: swift test
+
+      - name: Ключ сервера
+        env:
+          LEDOR_API_KEY: ${{ secrets.LEDOR_API_KEY }}
+        run: printf 'LEDOR_API_KEY = %s\n' "$LEDOR_API_KEY" > ios/Config.xcconfig
+
+      - name: Сборка для симулятора
+        if: ${{ inputs.upload != true }}
+        working-directory: ios
+        run: >
+          xcodebuild -project LeDor.xcodeproj -scheme LeDor
+          -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData
+          CODE_SIGNING_ALLOWED=NO build
+
+      - name: Архив и загрузка в TestFlight
+        if: ${{ inputs.upload == true }}
+        working-directory: ios
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          BUILD: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          KEY="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
+          printf '%s\n' "$ASC_KEY_P8" > "$KEY"
+          trap 'rm -f "$KEY"' EXIT
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          xcodebuild -project LeDor.xcodeproj -scheme LeDor -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/LeDor.xcarchive" \
+            -derivedDataPath build/DerivedData \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION="$BUILD" \
+            "${AUTH[@]}" archive
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/LeDor.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" "${AUTH[@]}"
+          echo "Загружена сборка $BUILD"
