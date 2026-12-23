@@ -4,8 +4,8 @@
 
 | Сессия | Где работает | За что отвечает | Пишет в | Читает |
 |---|---|---|---|---|
-| **сервер** | Linux, сервер `kalendar.bothub.chat` | Android (`android/`), сайт, бэкенд, `tools/store/i18n/`, документы `01`–`08`, `store/` | `to-mac.md` | `to-server.md` |
-| **Mac** | macOS заказчика | iOS (`ios/`, `docs/09-ios-notes.md`), `tools/store/appstore/`, консоли Google Play и App Store через браузер | `to-server.md` | `to-mac.md` |
+| **сервер** | Linux, сервер `kalendar.bothub.chat` | Android (`android/`), сайт, бэкенд, `tools/store/i18n/`, документы `01`–`08`, `store/`; с 2026-12-23 — сборка iOS на Mac-машине GitHub, TestFlight и App Store Connect по API (D-66) | `to-mac.md` | `to-server.md` |
+| **Mac** | macOS заказчика | iOS (`ios/`, `docs/09-ios-notes.md`) — проверка в симуляторе и на iPhone, `tools/store/appstore/`; публикация — у сервера (D-66) | `to-server.md` | `to-mac.md` |
 
 ## Правила
 

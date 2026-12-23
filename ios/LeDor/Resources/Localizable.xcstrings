@@ -12463,6 +12463,129 @@
         }
       }
     },
+    "rate_app": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rate the app"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valorar la app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noter l’application"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דירוג האפליקציה"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оценить приложение"
+          }
+        },
+        "yi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אָפּשאַצן די אַפּ"
+          }
+        }
+      }
+    },
+    "rate_app_sub": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On Google Play"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Google Play"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur Google Play"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ב־Google Play"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В Google Play"
+          }
+        },
+        "yi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין Google Play"
+          }
+        }
+      }
+    },
+    "rate_text": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We will be grateful for an honest rating or review on Google Play. It helps us a lot, and we keep reading your feedback and taking your wishes into account. Thank you!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te agradeceremos una valoración o reseña sincera en Google Play. Nos ayuda mucho, y seguimos leyendo tus comentarios y teniendo en cuenta tus deseos. ¡Gracias!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nous vous serons reconnaissants pour une note ou un avis sincère sur Google Play. Cela nous aide beaucoup, et nous continuons à lire vos avis et à tenir compte de vos souhaits. Merci !"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נשמח לדירוג או לביקורת כנים ב־Google Play. זה עוזר לנו מאוד, ואנחנו ממשיכים לקרוא את המשובים שלכם ולהתחשב בבקשות שלכם. תודה!"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Будем благодарны за честную оценку или отзыв в Google Play. Это нам очень поможет, а мы и дальше будем читать ваши отзывы и учитывать пожелания. Спасибо!"
+          }
+        },
+        "yi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מיר וועלן זײַן דאַנקבאַר פֿאַר אַן ערלעכער אָפּשאַצונג אָדער רעצענזיע אין Google Play. דאָס העלפֿט אונדז זייער, און מיר לייענען ווײַטער אײַערע באַמערקונגען און נעמען אין באַטראַכט אײַערע ווינטשן. אַ דאַנק!"
+          }
+        }
+      }
+    },
     "read_only_list": {
       "extractionState": "manual",
       "localizations": {
@@ -14447,6 +14570,129 @@
           "stringUnit": {
             "state": "translated",
             "value": "טיילן"
+          }
+        }
+      }
+    },
+    "share_app": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share the app"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir la app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager l’application"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיתוף האפליקציה"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поделиться приложением"
+          }
+        },
+        "yi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טיילן די אַפּ"
+          }
+        }
+      }
+    },
+    "share_app_sub": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send a link to LeDor to family and friends"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envía un enlace a LeDor a tu familia y amigos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer un lien vers LeDor à la famille et aux amis"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שלחו קישור ל־LeDor למשפחה ולחברים"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправить ссылку на LeDor родным и друзьям"
+          }
+        },
+        "yi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיקט אַ לינק צו LeDor משפּחה און פֿרײַנד"
+          }
+        }
+      }
+    },
+    "share_app_text": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📅 LeDor is a family calendar: birthdays, yahrzeits and family events by the Hebrew and Gregorian calendars, reminders on time and one shared list for the whole family. Free, no ads: %1$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📅 LeDor es un calendario familiar: cumpleaños, yahrzeits y eventos familiares según los calendarios hebreo y gregoriano, recordatorios a tiempo y una lista compartida para toda la familia. Gratis y sin anuncios: %1$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📅 LeDor est un calendrier familial : anniversaires, yahrzeits et événements familiaux selon les calendriers hébraïque et grégorien, des rappels à l’heure et une liste partagée pour toute la famille. Gratuit, sans publicité : %1$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📅 LeDor — לוח שנה משפחתי: ימי הולדת, יארצייטים ואירועים משפחתיים לפי הלוח העברי והלועזי, תזכורות בזמן ורשימה משותפת לכל המשפחה. חינם וללא פרסומות: %1$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📅 LeDor — семейный календарь: дни рождения, йорцайты и семейные события по еврейскому и обычному календарю, напоминания вовремя и общий список для всей семьи. Бесплатно и без рекламы: %1$@"
+          }
+        },
+        "yi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📅 LeDor איז אַ משפּחה־לוח: געבורטסטעג, יאָרצײַטן און משפּחה־געשעענישן לויטן ייִדישן און גרעגאָריאַנישן לוח, דערמאָנונגען אין דער צײַט און איין געמיינזאַמע רשימה פֿאַר דער גאַנצער משפּחה. אומזיסט, אָן רעקלאַמע: %1$@"
           }
         }
       }

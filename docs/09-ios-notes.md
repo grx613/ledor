@@ -199,7 +199,7 @@ RATE_LIMITED, UNAUTHORIZED, FORBIDDEN, LIST_DELETED, INVALID_EVENT, FOREIGN_ID, 
 
 ## 13. Что нужно от заказчика
 
-- Mac с Xcode; ключ App Store Connect API с аккаунта Apple Developer Ескендира (D-63, D-65; нужен для TestFlight).
+- Ключ App Store Connect API с аккаунта Apple Developer Ескендира (D-63, D-65; нужен для TestFlight). Сборка — на Mac-машине GitHub (D-66); свой Mac — для проверки в симуляторе.
 - Публичный ключ сервера для `Config.xcconfig`.
 - iPhone для проверки перед выпуском (свой или тестировщиков).
 - Решения по ходу: идентификатор, если `org.ledor` занят; название в App Store.

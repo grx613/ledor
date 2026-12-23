@@ -11,6 +11,12 @@ struct MoreScreen: View {
             item(.holidays, "star", L.t("holidays_title"), L.t("holidays_sub"))
             item(.settings, "gearshape", L.t("settings"), L.t("settings_sub"))
             item(.feedback(nil), "envelope", L.t("feedback_title"), L.t("feedback_sub"))
+            // MORE-1: ссылка на сайт на языке интерфейса, как на Android. «Оценить» (MORE-2) — когда у LeDor будет страница в App Store.
+            ShareLink(item: Self.shareText) {
+                Label { subtitled(L.t("share_app"), L.t("share_app_sub")).foregroundStyle(Palette.onSurface) } icon: {
+                    Image(systemName: "square.and.arrow.up").foregroundStyle(Palette.primary)
+                }
+            }
             item(.about, "info.circle", L.t("about"), L.t("about_author"))
         }
         .scrollContentBackground(.hidden)
@@ -19,6 +25,8 @@ struct MoreScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .ledorScreen()
     }
+
+    static var shareText: String { L.f("share_app_text", AppConfig.appLink) }
 
     private func item(_ route: Route, _ icon: String, _ title: String, _ sub: String) -> some View {
         NavigationLink(value: route) {

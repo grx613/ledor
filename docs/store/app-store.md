@@ -19,7 +19,7 @@
 отправка на проверку (§6).
 
 **Где ключи.** На farm1 — `~/.config/ledor/appstore/AuthKey_<KEY_ID>.p8` и `~/.config/ledor/appstore/appstore.env`
-(`ASC_ISSUER_ID`, `ASC_KEY_ID`, `APPLE_TEAM_ID`); на Mac — тот же путь. Ключ Google Play (сервисный аккаунт) —
+(`ASC_ISSUER_ID`, `ASC_KEY_ID`, `APPLE_TEAM_ID`); на Mac — тот же путь. Для сборки на GitHub те же значения лежат в секретах репозитория: `ASC_KEY_P8`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `APPLE_TEAM_ID`, а также `LEDOR_API_KEY` — публичный ключ сервера (D-66). Записывает их сессия на сервере через GitHub API, токеном заказчика из `~/.config/bothub-github/token`. Ключ Google Play (сервисный аккаунт) —
 `~/.config/ledor/play-service-account.json`, только на farm1. Права на файлы — `600`. В Git не класть, в чат и в
 документы не печатать (правило 9). Запросы — `node tools/store/api/asc.mjs <метод> <путь> [тело]` и `node tools/store/api/play.mjs check`. Ключи приходят файлами в Telegram заказчика; после того как сессия их сохранила,
 Ескендир удаляет сообщения у обоих.
@@ -70,12 +70,19 @@ from this app?» — **Yes**. Трекинга нет ни в одной стр�
 записей нет, список открывается названием и ПИН-кодом. Имена людей в событиях — это содержимое пользователя, а не имя
 самого пользователя, поэтому «Contact Info → Name» не отмечается. Остальные типы не собираются.
 
-## 5. Сборка и TestFlight (сессия на Mac)
+## 5. Сборка и TestFlight (сессия на сервере, GitHub)
 
-`xcodebuild archive` и `-exportArchive` (метод `app-store-connect`, назначение `upload`, автоматическая подпись,
-`DEVELOPMENT_TEAM` — Team ID) с `-allowProvisioningUpdates -authenticationKeyPath <полный путь к .p8>
--authenticationKeyID … -authenticationKeyIssuerID …`. Для своих тестировщиков — внешняя группа TestFlight с публичной
-ссылкой; первая сборка версии проходит проверку бета-версии Apple.
+Своего Mac для сборки не нужно: `.github/workflows/ios.yml` работает на Mac-машине GitHub (`macos-26`; для открытого
+репозитория — бесплатно, D-66). Свежий Xcode выбирается сам. Если машины Apple Silicon заняты (GitHub снимает задание после 15 минут очереди), запустить вручную с `runner = macos-26-intel`.
+
+- **При каждом изменении `ios/`** — тесты `ios/Domain` и сборка для симулятора без подписи. Так проверяется Swift-код,
+  когда Mac недоступен.
+- **Вручную, `upload = true`** — архив, подпись ключом App Store Connect API (облачный сертификат, автоматические
+  профили) и загрузка в TestFlight. Номер сборки — номер запуска (`github.run_number`), версия — `MARKETING_VERSION`.
+  Запуск: `POST /repos/grx613/ledor/actions/workflows/ios.yml/dispatches` с `{"ref":"main","inputs":{"upload":"true"}}`.
+
+Для своих тестировщиков — внешняя группа TestFlight с публичной ссылкой; первая сборка версии проходит проверку
+бета-версии Apple.
 
 ## 6. Перед отправкой на проверку
 

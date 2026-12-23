@@ -11,7 +11,7 @@
 | Android (`android/`) | версия 0.7.0, пакет `org.ledor`; раздаётся APK с сайта; идёт публикация в Google Play (`docs/PLAN.md`, M15; пошагово — `docs/store/google-play.md`) |
 | Сервер (`supabase/migrations/`, `tools/server/`) | свой: PostgreSQL + PostgREST за Caddy, `https://kalendar.bothub.chat/rest/v1/rpc/…` |
 | Сайт (`website/`, `tools/site/`) | `https://kalendar.bothub.chat`, 6 языков; страницы генерируются |
-| iOS (`ios/`) | вехи I0–I7 в коде, проверено в симуляторе; TestFlight — с аккаунта Apple Ескендира, ждёт доступа (D-63); задание и состояние — `docs/09-ios-notes.md` §12, §16; делается на Mac |
+| iOS (`ios/`) | вехи I0–I7 в коде, проверено в симуляторе; сборка — на Mac-машине GitHub (`.github/workflows/ios.yml`), TestFlight и App Store — с аккаунта Apple Ескендира по ключу API, ведёт сессия на сервере (D-63, D-66, `docs/store/app-store.md`); задание и состояние — `docs/09-ios-notes.md` §12, §16 |
 
 Образец поведения — Android-приложение. Документы описывают текущее состояние; если документ и код расходятся — прав код,
 а документ надо исправить.
