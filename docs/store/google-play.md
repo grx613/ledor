@@ -13,6 +13,7 @@
 | Значок 512×512 | `icon-512.png` |
 | Обложка 1024×500 | `<язык>/feature.png` |
 | Снимки экрана 1080×1920 | `<язык>/shot-1.png` … `shot-7.png` |
+| Ключ Google Play Developer API | `~/.config/ledor/play-service-account.json` на farm1 — сервисный аккаунт Google Cloud с правами только на LeDor (D-65; запрошен у Ескендира, ещё не получен). Не в Git, не печатать |
 
 Картинки снимаются командой `sh <каталог>/render.sh` (нужен Chromium; переменная `CHROME` — путь к нему).
 Источник текстов — `tools/store/i18n/<язык>.mjs`; править там, потом пересобрать.

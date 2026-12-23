@@ -167,6 +167,7 @@ RATE_LIMITED, UNAUTHORIZED, FORBIDDEN, LIST_DELETED, INVALID_EVENT, FOREIGN_ID, 
 ## 11. App Store
 
 - Публикуется с аккаунта Apple Developer Ескендира (D-63): своего аккаунта Apple у заказчика нет. До доступа к нему — только симулятор.
+- Порядок публикации — `store/app-store.md`: Ескендир делает руками только ключ API, карточку приложения и App Privacy, остальное — по ключу App Store Connect API (D-65).
 - Перед выпуском — проверка на настоящем iPhone (уведомления, фон), хотя бы через TestFlight у знакомых.
 - Политика конфиденциальности: `https://kalendar.bothub.chat/<lang>/privacy/`. В ней сейчас упоминается только Android
   (удаление данных, резервные копии) — перед выпуском дополнить про iOS и iCloud (правится в `tools/site/i18n/*.mjs`,
@@ -198,7 +199,7 @@ RATE_LIMITED, UNAUTHORIZED, FORBIDDEN, LIST_DELETED, INVALID_EVENT, FOREIGN_ID, 
 
 ## 13. Что нужно от заказчика
 
-- Mac с Xcode; доступ к аккаунту Apple Developer Ескендира (D-63; нужен к I9, для TestFlight — раньше).
+- Mac с Xcode; ключ App Store Connect API с аккаунта Apple Developer Ескендира (D-63, D-65; нужен для TestFlight).
 - Публичный ключ сервера для `Config.xcconfig`.
 - iPhone для проверки перед выпуском (свой или тестировщиков).
 - Решения по ходу: идентификатор, если `org.ledor` занят; название в App Store.

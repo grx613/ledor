@@ -40,6 +40,7 @@
 | `docs/07-website.md` | сайт: структура, языки, SEO, политика конфиденциальности, сборка и выкладка |
 | `docs/08-store-compliance.md` | требования Google Play и App Store, что ещё не готово |
 | `docs/store/google-play.md` | публикация в Google Play пошагово: ответы на анкеты, тексты и картинки (`tools/store/`) |
+| `docs/store/app-store.md` | публикация в App Store: кто что делает (руками — только то, чего нет в API), ключи, ответы App Privacy |
 | `docs/09-ios-notes.md` | iOS: отличия от Android, вехи I0–I9 |
 | `docs/PLAN.md` | что сделано, что дальше, ручная приёмка, журнал |
 | `docs/DECISIONS.md` | действующие решения, открытые вопросы, история изменений |
@@ -58,6 +59,8 @@ node tools/store/build.mjs dist/store && sh dist/store/render.sh   # текст�
 node --test website/tests/*.test.mjs                  # тесты календаря сайта
 node tools/site/build.mjs                             # собрать страницы сайта из tools/site/i18n/*.mjs
 tools/deploy/publish.sh                               # выложить website/ на kalendar.bothub.chat (на сервере)
+node tools/store/api/play.mjs check                   # Google Play API: дорожки и выпуски (ключ — docs/store/google-play.md §0)
+node tools/store/api/asc.mjs GET /v1/apps             # App Store Connect API (ключ — docs/store/app-store.md §0)
 cd ios/Domain && swift test                          # iOS: тесты логики (на Mac)
 python3 ios/tools/strings.py                          # iOS: тексты из strings.xml Android → Localizable.xcstrings
 cd ios && xcodebuild -project LeDor.xcodeproj -scheme LeDor -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath build/DerivedData build   # iOS: сборка

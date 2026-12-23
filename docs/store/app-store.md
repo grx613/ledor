@@ -1,0 +1,85 @@
+# Публикация в App Store пошагово
+
+Аккаунт Apple Developer — Ескендира (D-63). Требования магазина — `08-store-compliance.md` §5, отличия iOS —
+`09-ios-notes.md` §11. Google Play — `google-play.md`.
+
+## 0. Кто что делает (D-65)
+
+Ескендир на сайте App Store Connect делает только то, чего нет в App Store Connect API:
+
+| Что | Почему руками |
+|---|---|
+| ключ App Store Connect API (§1) | ключ создаёт только Account Holder или Admin |
+| карточка приложения «New App» (§3) | API не создаёт приложения: `POST /v1/apps` отвечает 403 при любой роли ключа |
+| анкета «App Privacy» (§4) | в API её нет |
+| соглашения и статус продавца в ЕС (DSA) — только если App Store Connect попросит | это делает Account Holder на сайте |
+
+Всё остальное — сессии по API: регистрация Bundle ID (§2), подпись и загрузка сборки на Mac (`xcodebuild` с ключом,
+§5), TestFlight (группы, тестировщики, проверка бета-версии), тексты страницы, снимки, возрастной рейтинг, цена и страны,
+отправка на проверку (§6).
+
+**Где ключи.** На farm1 — `~/.config/ledor/appstore/AuthKey_<KEY_ID>.p8` и `~/.config/ledor/appstore/appstore.env`
+(`ASC_ISSUER_ID`, `ASC_KEY_ID`, `APPLE_TEAM_ID`); на Mac — тот же путь. Ключ Google Play (сервисный аккаунт) —
+`~/.config/ledor/play-service-account.json`, только на farm1. Права на файлы — `600`. В Git не класть, в чат и в
+документы не печатать (правило 9). Запросы — `node tools/store/api/asc.mjs <метод> <путь> [тело]` и `node tools/store/api/play.mjs check`. Ключи приходят файлами в Telegram заказчика; после того как сессия их сохранила,
+Ескендир удаляет сообщения у обоих.
+
+## 1. Ключ App Store Connect API (Ескендир)
+
+`appstoreconnect.apple.com` → Users and Access → Integrations → App Store Connect API → Team Keys. Если API ещё не
+включён — Request Access. «+» → Name `LeDor`, Access **Admin** → Download (файл скачивается один раз). Прислать:
+файл `.p8`, Issuer ID, Key ID, Team ID (`developer.apple.com/account` → Membership details).
+
+Почему Admin: подписать сборку для App Store без участия человека (облачный сертификат) может только ключ с ролью
+Admin; с App Manager сертификат и профили пришлось бы делать Ескендиру. Ключ даёт доступ ко всему аккаунту Ескендира;
+отзывается там же кнопкой Revoke.
+
+## 2. Bundle ID (сессия, API)
+
+`POST /v1/bundleIds`: `org.ledor`, платформа iOS, название `LeDor`. Если идентификатор занят — спросить заказчика
+(`09-ios-notes.md` §13). Возможности (capabilities) не нужны: уведомления локальные, push нет.
+
+## 3. Карточка приложения (Ескендир)
+
+Apps → «+» → New App:
+
+| Поле | Значение |
+|---|---|
+| Platforms | iOS |
+| Name | `LeDor: Jewish Family Calendar` (как в Google Play, ≤ 30 знаков); если имя занято — спросить заказчика |
+| Primary Language | English (U.S.) |
+| Bundle ID | `org.ledor` |
+| SKU | `ledor` |
+| User Access | Full Access |
+
+После создания прислать Apple ID приложения (число в App Information). Оно нужно для «Оценить приложение» на iOS (S-19).
+
+## 4. App Privacy (Ескендир)
+
+Privacy Policy URL: `https://kalendar.bothub.chat/en/privacy/`. «Do you or your third-party partners collect data
+from this app?» — **Yes**. Трекинга нет ни в одной строке. Ответы — те же данные, что в Google Play (`google-play.md` §2.1):
+
+| Тип данных | Цель | Linked to user | Tracking |
+|---|---|---|---|
+| Contact Info → Email Address (контакт в отзыве, если указан) | App Functionality | Yes | No |
+| User Content → Customer Support (текст отзыва) | App Functionality | Yes | No |
+| User Content → Other User Content (события общих списков: имена, даты, заметки) | App Functionality | No | No |
+| Diagnostics → Other Diagnostic Data (модель, версия iOS и приложения, язык — только с галочкой в отзыве) | App Functionality | Yes | No |
+
+«Linked» у отзыва — Yes: контакт в нём указывает на человека. События общих списков не связаны с человеком: учётных
+записей нет, список открывается названием и ПИН-кодом. Имена людей в событиях — это содержимое пользователя, а не имя
+самого пользователя, поэтому «Contact Info → Name» не отмечается. Остальные типы не собираются.
+
+## 5. Сборка и TestFlight (сессия на Mac)
+
+`xcodebuild archive` и `-exportArchive` (метод `app-store-connect`, назначение `upload`, автоматическая подпись,
+`DEVELOPMENT_TEAM` — Team ID) с `-allowProvisioningUpdates -authenticationKeyPath <полный путь к .p8>
+-authenticationKeyID … -authenticationKeyIssuerID …`. Для своих тестировщиков — внешняя группа TestFlight с публичной
+ссылкой; первая сборка версии проходит проверку бета-версии Apple.
+
+## 6. Перед отправкой на проверку
+
+- Политика конфиденциальности: дописать про iOS и iCloud (`tools/site/i18n/*.mjs`, сессия на сервере; выкладка сайта —
+  со слова заказчика). Решить с заказчиком строку о том, кто публикует iOS-версию (`09-ios-notes.md` §11).
+- В заметках для проверяющих Apple — название и ПИН тестового общего списка на рабочем сервере.
+- Возрастной рейтинг, цена (бесплатно), страны, тексты и снимки — по API.
