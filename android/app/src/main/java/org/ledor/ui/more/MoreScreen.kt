@@ -19,7 +19,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import org.ledor.R
-import org.ledor.ui.about.sitePage
 import org.ledor.ui.components.AppIcons
 import org.ledor.ui.navigation.AboutRoute
 import org.ledor.ui.navigation.FeedbackRoute
@@ -27,8 +26,8 @@ import org.ledor.ui.navigation.ListsRoute
 import org.ledor.ui.navigation.SettingsRoute
 import org.ledor.update.StoreLinks
 
-/** MORE-1: текст со ссылкой на сайт на языке интерфейса — страница в Google Play до выхода видна только тестировщикам. */
-fun shareAppText(ctx: Context): String = ctx.getString(R.string.share_app_text, sitePage(ctx.getString(R.string.locale_tag)))
+/** MORE-1 (D-70): текст со ссылками на магазины, каждая на своей строке; первым — Google Play. */
+fun shareAppText(ctx: Context): String = StoreLinks.blocks(ctx).let { (first, second) -> ctx.getString(R.string.share_app_text, first, second) }
 
 fun shareApp(ctx: Context): Boolean = StoreLinks.openFirst(ctx, listOf(StoreLinks.shareIntent(shareAppText(ctx))))
 

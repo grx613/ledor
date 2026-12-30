@@ -8,6 +8,4 @@ enum AppConfig {
     static let site = "https://kalendar.bothub.chat"
     static let sourceCode = "https://github.com/grx613/ledor"
     static let authorChannel = "https://t.me/bothub_founder"
-    /// Ссылка в приглашении к списку: страница сайта на языке интерфейса.
-    static var appLink: String { "\(site)/\(L.siteLang)/" }
 }

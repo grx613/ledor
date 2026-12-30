@@ -10,7 +10,7 @@ const SITE = 'https://kalendar.bothub.chat';
 const LANGS = ['en', 'he', 'ru', 'yi', 'fr', 'es'];     // порядок — как в приложении
 const DEFAULT = 'en';
 const APK = readFileSync(join(ROOT, 'tools', 'site', 'apk-name.txt'), 'utf8').trim();   // ledor-X.Y.Z.apk
-const ASSET_V = '12';
+const ASSET_V = '15';
 const CHANNEL = 'https://t.me/bothub_founder';
 const SOURCE = 'https://github.com/grx613/ledor';
 const LIST_COLORS = ['#D4A72C', '#1FA187', '#6A58B5'];   // как цвета списков в приложении на снимках
@@ -95,7 +95,7 @@ function header(l, page) {
     <div class="top-actions">
       <a class="top-link" href="/${l}/family/"${page === 'family' ? ' aria-current="page"' : ''}>${t.family.nav}</a>
       <details class="langs"><summary aria-label="${esc(t.nav.lang)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.globe}</svg>${l.toUpperCase()}</summary><div class="langs-menu">${langs}</div></details>
-      <a class="btn btn-primary" href="/${l}/#download">${t.nav.download}</a>
+      <a class="btn btn-primary" href="/${l}/#download" data-play="${PLAY}&amp;hl=${l === 'yi' ? 'en' : l}" data-appstore="${APP_STORE}">${t.nav.download}</a>
     </div>
   </div>
 </header>`;
@@ -109,7 +109,8 @@ function footer(l) {
     <nav><a href="/${l}/converter/">${t.footer.converter}</a><a href="/${l}/family/">${t.family.footer}</a><a href="/${l}/#faq">${t.footer.faq}</a><a href="/${l}/privacy/">${t.footer.privacy}</a><a href="/${l}/privacy/#delete">${t.footer.delete}</a><a href="${SOURCE}" rel="noopener">GitHub</a><a href="${CHANNEL}" rel="noopener">Telegram</a></nav>
     <div>© 2026 LeDor · ${t.footer.copy}</div>
   </div>
-</footer>`;
+</footer>
+<script src="/assets/js/site.js?v=${ASSET_V}" defer></script>`;
 }
 
 const faqLd = (items) => ({ '@type': 'FAQPage', mainEntity: items.map((i) => ({ '@type': 'Question', name: strip(i.q), acceptedAnswer: { '@type': 'Answer', text: strip(i.a) } })) });
@@ -139,7 +140,7 @@ ${header(l, '')}
       <p class="lead">${t.hero.lead}</p>
       <p class="hero-family"><a href="/${l}/family/">${t.family.heroLink}</a></p>
     ${ctaRow(l, t, 'download')}
-      <p class="hero-note">${t.hero.note} · ${t.stores.openSource}</p>
+      <p class="hero-note">${t.hero.note} · <a href="${SOURCE}" rel="noopener">${t.stores.openSource}</a></p>
     </div>
     <div class="hero-visual">
       <div class="float float-notif">${notif(t, t.remind.notifs.eve)}</div>
@@ -255,7 +256,6 @@ ${header(l, '')}
 </section>
 </main>
 ${footer(l)}
-<script src="/assets/js/site.js?v=${ASSET_V}" defer></script>
 </body>
 </html>
 `;

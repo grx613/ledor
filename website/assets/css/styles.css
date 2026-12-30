@@ -2,6 +2,7 @@
 @font-face { font-family: "Rubik"; src: url("/assets/fonts/rubik.ttf") format("truetype"); font-weight: 300 900; font-style: normal; font-display: swap; }
 
 :root {
+  --top-h: 61px;
   --primary: #0B3FAE; --on-primary: #fff;
   --gold: #D4A72C; --gold-bright: #F2C75C; --gold-text: #7A5900; --gold-soft: #FFE9B3;
   --bg: #FBF9F4; --surface: #fff; --surface-2: #F1F3F9;
@@ -23,6 +24,8 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* Якоря (#download, #faq, #delete…) не уходят под закреплённую шапку: её высота (60 px + линия 1 px) и запас 16 px. */
+[id] { scroll-margin-top: calc(var(--top-h) + 16px); }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--primary); }
@@ -32,7 +35,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ── Шапка: логотип, язык, «Скачать» ── */
 .top { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
-.top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+.top .wrap { display: flex; align-items: center; gap: 12px; height: calc(var(--top-h) - 1px); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 650; font-size: 21px; }
 .brand img { width: 34px; height: 34px; border-radius: 9px; }
 .top-actions { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; }
@@ -93,6 +96,8 @@ h1, h2, h3 { text-wrap: balance; }
 .hero .lead { margin: 16px 0 0; max-width: 560px; font-size: 18px; line-height: 1.55; color: rgba(255, 255, 255, .86); }
 .hero .cta-row { margin-top: 26px; }
 .hero-note { margin: 14px 0 0; font-size: 13.5px; line-height: 1.6; color: rgba(255, 255, 255, .64); }
+.hero-note a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .4); text-underline-offset: 3px; }
+.hero-note a:hover { color: #fff; text-decoration-color: currentColor; }
 .hero-visual { position: relative; justify-self: center; align-self: end; width: 320px; margin-bottom: -120px; }
 .float { position: absolute; z-index: 2; }
 /* Уведомление не выходит из своей колонки: до краёв текста слева остаётся зазор колонок (32 px) и ещё ≥ 10 px.

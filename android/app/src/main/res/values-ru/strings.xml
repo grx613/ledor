@@ -221,7 +221,9 @@
     <string name="share_edit_rights">Поделиться правом редактирования</string>
     <string name="share_other">Другое…</string>
     <string name="master_share_warning">Мастер-ПИН позволяет изменять и удалять события и весь список. Отправляйте его только тем, кому полностью доверяете.</string>
-    <string name="share_message">📅 Список «%1$s» в приложении %2$s: дни рождения, йорцайты и семейные события по еврейскому и обычному календарю.\n\n1. Установите приложение: %3$s\n2. Откройте «Списки» → «Подключить список»\n3. Название: %4$s\n4. ПИН-код: %5$s</string>
+    <string name="share_store_iphone">iPhone:\n%1$s</string>
+    <string name="share_store_android">Android:\n%1$s</string>
+    <string name="share_message">📅 Приглашаю в наш список «%1$s»\nДни рождения, йорцайты и семейные даты. Приложение LeDor само напомнит о них.\n\n1️⃣ Установите приложение\n\n%2$s\n\n%3$s\n\n2️⃣ Откройте «Списки» → «Подключить список»\n\nНазвание: %4$s\nПИН-код: %5$s</string>
     <string name="sync_now">Синхронизировать сейчас</string>
     <string name="synced">Синхронизировано</string>
     <string name="enter_master_pin">Ввести Мастер-ПИН</string>
@@ -352,7 +354,7 @@
     <string name="feedback_sub">Ошибка, идея или вопрос — прочитаю каждое</string>
     <string name="share_app">Поделиться приложением</string>
     <string name="share_app_sub">Отправить ссылку на LeDor родным и друзьям</string>
-    <string name="share_app_text">📅 LeDor — семейный календарь: дни рождения, йорцайты и семейные события по еврейскому и обычному календарю, напоминания вовремя и общий список для всей семьи. Бесплатно и без рекламы: %1$s</string>
+    <string name="share_app_text">📅 LeDor — семейный календарь: дни рождения, йорцайты и семейные события по еврейскому и обычному календарю, напоминания вовремя и общий список для всей семьи. Бесплатно и без рекламы.\n\n%1$s\n\n%2$s</string>
     <string name="rate_app">Оценить приложение</string>
     <string name="rate_app_sub">В Google Play</string>
     <string name="rate_text">Будем благодарны за честную оценку или отзыв в Google Play. Это нам очень поможет, а мы и дальше будем читать ваши отзывы и учитывать пожелания. Спасибо!</string>

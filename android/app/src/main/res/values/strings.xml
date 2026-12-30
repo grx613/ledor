@@ -215,7 +215,9 @@
     <string name="share_edit_rights">Share editing rights</string>
     <string name="share_other">Other…</string>
     <string name="master_share_warning">The Master PIN lets anyone change and delete events and the whole list. Send it only to people you fully trust.</string>
-    <string name="share_message">📅 The list “%1$s” in the %2$s app: birthdays, yahrzeits and family events by the Hebrew and Gregorian calendars.\n\n1. Install the app: %3$s\n2. Open “Lists” → “Connect a list”\n3. Name: %4$s\n4. PIN: %5$s</string>
+    <string name="share_store_iphone">iPhone:\n%1$s</string>
+    <string name="share_store_android">Android:\n%1$s</string>
+    <string name="share_message">📅 Join our list “%1$s”\nBirthdays, yahrzeits and family dates. The LeDor app will remind you of them.\n\n1️⃣ Install the app\n\n%2$s\n\n%3$s\n\n2️⃣ Open “Lists” → “Connect a list”\n\nName: %4$s\nPIN: %5$s</string>
     <string name="sync_now">Sync now</string>
     <string name="synced">Synced</string>
     <string name="enter_master_pin">Enter Master PIN</string>
@@ -348,7 +350,7 @@
     <string name="feedback_sub">A bug, an idea or a question — I read every message</string>
     <string name="share_app">Share the app</string>
     <string name="share_app_sub">Send a link to LeDor to family and friends</string>
-    <string name="share_app_text">📅 LeDor is a family calendar: birthdays, yahrzeits and family events by the Hebrew and Gregorian calendars, reminders on time and one shared list for the whole family. Free, no ads: %1$s</string>
+    <string name="share_app_text">📅 LeDor is a family calendar: birthdays, yahrzeits and family events by the Hebrew and Gregorian calendars, reminders on time and one shared list for the whole family. Free, no ads.\n\n%1$s\n\n%2$s</string>
     <string name="rate_app">Rate the app</string>
     <string name="rate_app_sub">On Google Play</string>
     <string name="rate_text">We will be grateful for an honest rating or review on Google Play. It helps us a lot, and we keep reading your feedback and taking your wishes into account. Thank you!</string>

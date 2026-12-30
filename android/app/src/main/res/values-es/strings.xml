@@ -216,7 +216,9 @@
     <string name="share_edit_rights">Compartir el permiso de edición</string>
     <string name="share_other">Otro…</string>
     <string name="master_share_warning">El PIN maestro permite cambiar y eliminar eventos y la lista entera. Envíalo solo a personas de plena confianza.</string>
-    <string name="share_message">📅 La lista «%1$s» en la app %2$s: cumpleaños, yahrzeits y eventos familiares según los calendarios hebreo y gregoriano.\n\n1. Instala la app: %3$s\n2. Abre «Listas» → «Conectar una lista»\n3. Nombre: %4$s\n4. PIN: %5$s</string>
+    <string name="share_store_iphone">iPhone:\n%1$s</string>
+    <string name="share_store_android">Android:\n%1$s</string>
+    <string name="share_message">📅 Te invito a nuestra lista «%1$s»\nCumpleaños, yahrzeits y fechas familiares. La app LeDor te los recordará.\n\n1️⃣ Instala la app\n\n%2$s\n\n%3$s\n\n2️⃣ Abre «Listas» → «Conectar una lista»\n\nNombre: %4$s\nPIN: %5$s</string>
     <string name="sync_now">Sincronizar ahora</string>
     <string name="synced">Sincronizado</string>
     <string name="enter_master_pin">Introducir PIN maestro</string>
@@ -347,7 +349,7 @@
     <string name="feedback_sub">Un fallo, una idea o una pregunta — leo cada mensaje</string>
     <string name="share_app">Compartir la app</string>
     <string name="share_app_sub">Envía un enlace a LeDor a tu familia y amigos</string>
-    <string name="share_app_text">📅 LeDor es un calendario familiar: cumpleaños, yahrzeits y eventos familiares según los calendarios hebreo y gregoriano, recordatorios a tiempo y una lista compartida para toda la familia. Gratis y sin anuncios: %1$s</string>
+    <string name="share_app_text">📅 LeDor es un calendario familiar: cumpleaños, yahrzeits y eventos familiares según los calendarios hebreo y gregoriano, recordatorios a tiempo y una lista compartida para toda la familia. Gratis y sin anuncios.\n\n%1$s\n\n%2$s</string>
     <string name="rate_app">Valorar la app</string>
     <string name="rate_app_sub">En Google Play</string>
     <string name="rate_text">Te agradeceremos una valoración o reseña sincera en Google Play. Nos ayuda mucho, y seguimos leyendo tus comentarios y teniendo en cuenta tus deseos. ¡Gracias!</string>

@@ -273,7 +273,9 @@ struct ListJoinScreen: View {
 }
 
 func shareText(listName: String, pin: String) -> String {
-    L.f("share_message", listName, "LeDor", AppConfig.appLink, listName, pin)
+    // D-70: ссылки на магазины — каждая на своей строке, первым App Store; название и ПИН — отдельными строками.
+    InviteText.message(template: L.t("share_message"), iphone: L.t("share_store_iphone"), android: L.t("share_store_android"),
+                       listName: listName, pin: pin)
 }
 
 struct ListDetailScreen: View {
@@ -350,7 +352,7 @@ struct ListDetailScreen: View {
                     if let pin = shareMaster ? l.masterPin : l.readPin {
                         let text = shareText(listName: l.name, pin: pin)
                         HStack {
-                            Button("Telegram") { open("https://t.me/share/url?url=\(enc(AppConfig.appLink))&text=\(enc(text))") }
+                            Button("Telegram") { open("https://t.me/share/url?url=\(enc(text))") }  // весь текст — в url, без отдельной ссылки
                                 .buttonStyle(.bordered).frame(maxWidth: .infinity)
                             Button("WhatsApp") { open("https://wa.me/?text=\(enc(text))") }.buttonStyle(.bordered).frame(maxWidth: .infinity)
                         }

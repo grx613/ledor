@@ -3,6 +3,7 @@ package org.ledor.update
 import android.content.Context
 import android.content.Intent
 import androidx.core.net.toUri
+import org.ledor.R
 
 /**
  * Ссылки наружу без библиотек Google (правило 2): страница LeDor в Google Play — для «Обновить» (ABT-5) и «Оценить
@@ -10,6 +11,14 @@ import androidx.core.net.toUri
  */
 object StoreLinks {
     const val PLAY_STORE = "com.android.vending"
+
+    /** Страницы LeDor в магазинах — для приглашения в список и «Поделиться приложением» (D-70). */
+    const val APP_STORE_URL = "https://apps.apple.com/app/id6852056569"
+    const val PLAY_URL = "https://play.google.com/store/apps/details?id=org.ledor"
+
+    /** «Android: ссылка» и «iPhone: ссылка» — в этом порядке: из Android первым идёт Google Play (D-70). */
+    fun blocks(context: Context): Pair<String, String> =
+        context.getString(R.string.share_store_android, PLAY_URL) to context.getString(R.string.share_store_iphone, APP_STORE_URL)
 
     /** Страница в Google Play: сначала в приложении Google Play, если его нет — в браузере. */
     fun playIntents(packageName: String): List<Intent> = listOf(

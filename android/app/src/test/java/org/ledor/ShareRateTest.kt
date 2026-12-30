@@ -8,10 +8,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.ledor.ui.about.SITE_URL
 import org.ledor.ui.more.rateApp
 import org.ledor.ui.more.shareApp
 import org.ledor.ui.more.shareAppText
+import org.ledor.update.StoreLinks
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
@@ -23,8 +23,8 @@ class ShareRateTest {
     private val ctx = ApplicationProvider.getApplicationContext<Context>()
     private fun started(): Intent = shadowOf(ctx as Application).nextStartedActivity
 
-    /** Ссылка — на сайт на языке интерфейса: страница в Google Play до выхода открывается только тестировщикам. */
-    @Test fun shareSendsTextWithSiteLink() {
+    /** D-70: ссылки на магазины, каждая на своей строке, из Android первым — Google Play; сайта в тексте нет. */
+    @Test fun shareSendsTextWithStoreLinks() {
         assertTrue(shareApp(ctx))
         val chooser = started()
         assertEquals(Intent.ACTION_CHOOSER, chooser.action)
@@ -33,7 +33,9 @@ class ShareRateTest {
         assertEquals("text/plain", send.type)
         val text = send.getStringExtra(Intent.EXTRA_TEXT)!!
         assertEquals(shareAppText(ctx), text)
-        assertTrue(text, text.endsWith("$SITE_URL/ru/"))
+        assertTrue(text, text.contains("\n\nAndroid:\n${StoreLinks.PLAY_URL}\n\niPhone:\n${StoreLinks.APP_STORE_URL}"))
+        assertTrue(text, text.endsWith(StoreLinks.APP_STORE_URL))
+        assertTrue(text, !text.contains("kalendar.bothub.chat"))
         assertTrue(text, text.startsWith("📅 LeDor — семейный календарь"))
     }
 
@@ -52,7 +54,9 @@ class ShareRateTest {
             val conf = android.content.res.Configuration(ctx.resources.configuration).apply { setLocale(java.util.Locale.forLanguageTag(lang)) }
             val local = ctx.createConfigurationContext(conf)
             val text = shareAppText(local)
-            assertTrue("$lang: $text", text.contains("$SITE_URL/${local.getString(R.string.locale_tag)}/"))
+            val lines = text.split('\n')
+            assertTrue("$lang: $text", StoreLinks.APP_STORE_URL in lines && StoreLinks.PLAY_URL in lines)
+            assertTrue("$lang: $text", !text.contains("kalendar.bothub.chat"))
             assertTrue("$lang: $text", text.contains("LeDor"))
         }
     }

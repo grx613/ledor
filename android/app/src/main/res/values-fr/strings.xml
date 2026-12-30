@@ -216,7 +216,9 @@
     <string name="share_edit_rights">Partager le droit de modification</string>
     <string name="share_other">Autre…</string>
     <string name="master_share_warning">Le code maître permet de modifier et de supprimer les événements et toute la liste. Ne l’envoyez qu’à des personnes de pleine confiance.</string>
-    <string name="share_message">📅 La liste « %1$s » dans l’application %2$s : anniversaires, yahrzeits et événements familiaux selon les calendriers hébraïque et grégorien.\n\n1. Installez l’application : %3$s\n2. Ouvrez « Listes » → « Connecter une liste »\n3. Nom : %4$s\n4. Code PIN : %5$s</string>
+    <string name="share_store_iphone">iPhone :\n%1$s</string>
+    <string name="share_store_android">Android :\n%1$s</string>
+    <string name="share_message">📅 Rejoignez notre liste « %1$s »\nAnniversaires, yahrzeits et dates familiales. L’application LeDor vous les rappellera.\n\n1️⃣ Installez l’application\n\n%2$s\n\n%3$s\n\n2️⃣ Ouvrez « Listes » → « Connecter une liste »\n\nNom : %4$s\nCode PIN : %5$s</string>
     <string name="sync_now">Synchroniser maintenant</string>
     <string name="synced">Synchronisé</string>
     <string name="enter_master_pin">Saisir le code maître</string>
@@ -347,7 +349,7 @@
     <string name="feedback_sub">Un bug, une idée ou une question — je lis chaque message</string>
     <string name="share_app">Partager l’application</string>
     <string name="share_app_sub">Envoyer un lien vers LeDor à la famille et aux amis</string>
-    <string name="share_app_text">📅 LeDor est un calendrier familial : anniversaires, yahrzeits et événements familiaux selon les calendriers hébraïque et grégorien, des rappels à l’heure et une liste partagée pour toute la famille. Gratuit, sans publicité : %1$s</string>
+    <string name="share_app_text">📅 LeDor est un calendrier familial : anniversaires, yahrzeits et événements familiaux selon les calendriers hébraïque et grégorien, des rappels à l’heure et une liste partagée pour toute la famille. Gratuit, sans publicité.\n\n%1$s\n\n%2$s</string>
     <string name="rate_app">Noter l’application</string>
     <string name="rate_app_sub">Sur Google Play</string>
     <string name="rate_text">Nous vous serons reconnaissants pour une note ou un avis sincère sur Google Play. Cela nous aide beaucoup, et nous continuons à lire vos avis et à tenir compte de vos souhaits. Merci !</string>

@@ -216,7 +216,9 @@
     <string name="share_edit_rights">שיתוף הרשאת עריכה</string>
     <string name="share_other">אחר…</string>
     <string name="master_share_warning">קוד המאסטר מאפשר לשנות ולמחוק אירועים ואת הרשימה כולה. שלחו אותו רק למי שאתם סומכים עליו לגמרי.</string>
-    <string name="share_message">📅 הרשימה „%1$s” באפליקציה %2$s: ימי הולדת, יארצייטים ואירועים משפחתיים לפי הלוח העברי והלועזי.\n\n1. התקינו את האפליקציה: %3$s\n2. פתחו „רשימות” ← „חיבור רשימה”\n3. שם: %4$s\n4. קוד PIN: %5$s</string>
+    <string name="share_store_iphone">לאייפון:\n%1$s</string>
+    <string name="share_store_android">לאנדרואיד:\n%1$s</string>
+    <string name="share_message">📅 מזמינים אתכם לרשימה שלנו „%1$s”\nימי הולדת, יארצייטים ותאריכים משפחתיים. האפליקציה LeDor תזכיר עליהם בעצמה.\n\n1️⃣ התקינו את האפליקציה\n\n%2$s\n\n%3$s\n\n2️⃣ פתחו „רשימות” ← „חיבור רשימה”\n\nשם: %4$s\nקוד PIN: %5$s</string>
     <string name="sync_now">סנכרון עכשיו</string>
     <string name="synced">סונכרן</string>
     <string name="enter_master_pin">הזנת קוד מאסטר</string>
@@ -347,7 +349,7 @@
     <string name="feedback_sub">תקלה, רעיון או שאלה — אני קורא כל הודעה</string>
     <string name="share_app">שיתוף האפליקציה</string>
     <string name="share_app_sub">שלחו קישור ל־LeDor למשפחה ולחברים</string>
-    <string name="share_app_text">📅 LeDor — לוח שנה משפחתי: ימי הולדת, יארצייטים ואירועים משפחתיים לפי הלוח העברי והלועזי, תזכורות בזמן ורשימה משותפת לכל המשפחה. חינם וללא פרסומות: %1$s</string>
+    <string name="share_app_text">📅 LeDor — לוח שנה משפחתי: ימי הולדת, יארצייטים ואירועים משפחתיים לפי הלוח העברי והלועזי, תזכורות בזמן ורשימה משותפת לכל המשפחה. חינם וללא פרסומות.\n\n%1$s\n\n%2$s</string>
     <string name="rate_app">דירוג האפליקציה</string>
     <string name="rate_app_sub">ב־Google Play</string>
     <string name="rate_text">נשמח לדירוג או לביקורת כנים ב־Google Play. זה עוזר לנו מאוד, ואנחנו ממשיכים לקרוא את המשובים שלכם ולהתחשב בבקשות שלכם. תודה!</string>

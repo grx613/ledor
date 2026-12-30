@@ -55,13 +55,11 @@ import org.ledor.ui.navigation.ListDetailRoute
 import org.ledor.ui.navigation.ListJoinRoute
 import org.ledor.ui.navigation.ListsRoute
 import org.ledor.ui.theme.ListColors
+import org.ledor.update.StoreLinks
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Date
-
-/** До публикации в Google Play — страница скачивания на лендинге (BACKLOG B-3). */
-const val APP_LINK = "https://kalendar.bothub.chat/"
 
 @Composable
 fun rpcErrorText(r: RpcResult<*>): String {
@@ -361,13 +359,20 @@ fun ListJoinScreen(nav: NavController, prefill: String?) {
     }
 }
 
-fun buildShareText(ctx: Context, listName: String, pin: String) =
-    ctx.getString(R.string.share_message, listName, ctx.getString(R.string.app_name), APP_LINK, listName, pin)
+/**
+ * Приглашение в список (D-70): ссылки на магазины — каждая на своей строке, название и ПИН — отдельными строками.
+ * Первым — свой магазин (из Android — Google Play): по первой ссылке мессенджер строит карточку. На iPhone — наоборот.
+ */
+fun buildShareText(ctx: Context, listName: String, pin: String): String {
+    val (first, second) = StoreLinks.blocks(ctx)
+    return ctx.getString(R.string.share_message, listName, first, second, listName, pin)
+}
 
 fun shareTo(ctx: Context, target: String?, text: String) {
     val enc = Uri.encode(text)
     val intent = when (target) {
-        "telegram" -> Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/share/url?url=${Uri.encode(APP_LINK)}&text=$enc"))
+        // Весь текст — в url: Telegram ставит url первой строкой, а отдельной ссылки, кроме тех, что в тексте, не нужно.
+        "telegram" -> Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/share/url?url=$enc"))
         "whatsapp" -> Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/?text=$enc"))
         else -> null
     }
